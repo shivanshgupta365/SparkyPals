@@ -63,7 +63,7 @@ jobs:
 
       - name: Extract web image metadata
         id: meta_web
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}/sparkypals-web
           tags: |
@@ -80,7 +80,7 @@ jobs:
 
       - name: Extract realtime image metadata
         id: meta_realtime
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@v6
         with:
           images: ghcr.io/${{ github.repository }}/sparkypals-realtime
           tags: |
