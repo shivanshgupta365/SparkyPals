@@ -47,10 +47,12 @@ if (uniqueVersions.size !== 1 || uniqueVersions.has(undefined)) {
 const [version] = uniqueVersions;
 if (
   process.env.GITHUB_REF_TYPE === "tag" &&
-  process.env.GITHUB_REF_NAME !== `v${version}`
+  ![`v${version}`, `v${version}-local-tester`].includes(
+    process.env.GITHUB_REF_NAME,
+  )
 ) {
   console.error(
-    `Release tag ${process.env.GITHUB_REF_NAME} does not match v${version}.`,
+    `Release tag ${process.env.GITHUB_REF_NAME} does not match v${version} or v${version}-local-tester.`,
   );
   process.exit(1);
 }

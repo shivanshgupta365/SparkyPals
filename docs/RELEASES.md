@@ -7,7 +7,9 @@ Private release assets are stored on GitHub under:
 `https://github.com/shivanshgupta365/SparkyPals/releases`
 
 The first archived build is the prerelease
-`v1.0.0-beta.0-local-tester`. Download
+`v1.0.0-beta.0-local-tester`. This suffix is the explicit automation signal for
+an unsigned/ad-hoc private tester package; an exact version tag is reserved for
+signed production releases. Download
 `SparkyPals_1.0.0-beta.0_universal.dmg` from its Assets section while signed in
 to an account that can access the private repository.
 
