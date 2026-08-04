@@ -1,10 +1,49 @@
-# SparkyPals
+<p align="center">
+  <img src="public/brand/sparkypals-nex-logo.png" width="112" alt="SparkyPals Nex robot logo" />
+</p>
 
-SparkyPals is a local-first social clubhouse for ages 8–16. The child experience is a Tauri 2 desktop app for macOS and Windows; the Next.js web app provides public pages, authentication handoff, guardian controls, and a scoped moderation console.
+<h1 align="center">SparkyPals</h1>
 
-The beta is private-by-default: no advertising, behavioural profiling, public child directory, stranger discovery, or routine guardian access to conversations.
+<p align="center">
+  <strong>A safer, local-first digital clubhouse for young people to create, talk, and grow together.</strong>
+</p>
 
-![SparkyPals Nex Neighborhood desktop](docs/design-qa/desktop-1440x1024-final.png)
+<p align="center">
+  Tauri 2 desktop app for macOS and Windows · Next.js guardian and web portal · Invite-only social graph
+</p>
+
+<p align="center">
+  <a href="https://github.com/shivanshgupta365/SparkyPals/releases/tag/v1.0.0-beta.0-local-tester"><strong>Download macOS</strong></a>
+  ·
+  <a href="./docs/ARCHITECTURE.md">Architecture</a>
+  ·
+  <a href="./docs/PRODUCT-VISION.md">Product vision</a>
+  ·
+  <a href="./docs/PROJECT-CONTEXT.md">Project context</a>
+</p>
+
+<p align="center">
+  <img alt="Private beta" src="https://img.shields.io/badge/status-private_beta-6558E8?style=for-the-badge" />
+  <img alt="macOS universal" src="https://img.shields.io/badge/macOS-Intel_%2B_Apple_Silicon-172554?style=for-the-badge&logo=apple&logoColor=white" />
+  <img alt="Windows CI" src="https://img.shields.io/badge/Windows-x64_CI-22B8F0?style=for-the-badge&logo=windows&logoColor=white" />
+  <img alt="No ads" src="https://img.shields.io/badge/kid_first-no_ads-FF7B72?style=for-the-badge" />
+</p>
+
+> SparkyPals is built for ages 8–16 with local private data, approved relationships, guardian policy boundaries, and child-readable safety controls. There is no advertising, behavioural profiling, public child directory, stranger discovery, or routine guardian access to conversations.
+
+## Five product views
+
+### 1. Nex Neighborhood
+
+![SparkyPals Nex Neighborhood desktop home](docs/design-qa/desktop-1440x1024-final.png)
+
+| 2. Private Journal | 3. Personal Progress |
+| --- | --- |
+| ![Local-only private journal workspace](docs/design-qa/desktop-journal-1280x1024-redesign.png) | ![Private personal goals and progress](docs/design-qa/desktop-progress-1280x1024-redesign.png) |
+
+| 4. Friendly Leaderboard | 5. Guardian Zone |
+| --- | --- |
+| ![Privacy-aware gamified leaderboard](docs/design-qa/desktop-leaderboard-1280x1024-redesign.png) | ![Guardian information and controls](docs/design-qa/guardians-1440x1024-final.png) |
 
 ## Private macOS download
 
@@ -204,11 +243,5 @@ The Figma file exists, but its page/library population is currently blocked by t
 - [Region policy](./docs/region-policy.md)
 - [Release readiness](./docs/release-readiness.md)
 - [Design map](./docs/sparkypals-design-map.md)
-
-## Product surfaces
-
-| Private journal | Personal progress | Guardian explanation |
-| --- | --- | --- |
-| ![Journal](docs/design-qa/desktop-journal-1280x1024-redesign.png) | ![Progress](docs/design-qa/desktop-progress-1280x1024-redesign.png) | ![Guardians](docs/design-qa/guardians-1440x1024-final.png) |
 
 These artifacts are engineering inputs, not legal advice or evidence of completed counsel/security approval.
