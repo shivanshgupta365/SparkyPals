@@ -1,0 +1,14 @@
+{
+  "product": "SparkyPals",
+  "version": "1.0.0-beta.0",
+  "platform": "windows",
+  "target": "x86_64-pc-windows-msvc",
+  "updaterArtifactsRequired": false,
+  "files": [
+    {
+      "path": "SparkyPals_1.0.0-beta.0_x64-setup.exe",
+      "bytes": 218591571,
+      "sha256": "b054a7c3c1fda53186577c9ac4299039026e3dab7d9dd780484ff17554838643"
+    }
+  ]
+}

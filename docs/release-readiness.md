@@ -101,16 +101,19 @@ Platform credentials are scoped to the exact validation/import/build steps that 
 
 No public download button or update channel may be enabled until every external blocker is closed. Local unsigned artifacts are for development testing only.
 
-## Current local tester artifact
+## Current private tester artifact
 
-- Path: `release-artifacts/macos-network-beta-2026-08-04/SparkyPals_1.0.0-beta.0_universal.dmg`
+- Release: `v1.0.0-beta.0-local-tester` in the private GitHub repository
+- Asset: `SparkyPals_1.0.0-beta.0_universal.dmg`
 - Architecture: universal `arm64` + `x86_64`
-- Size: 15,482,122 bytes
-- SHA-256: `434215b5d516f360958b8b023dc24f3337ab4f8dc2acb0abf3678baf3aaf8f75`
-- Verification: Tauri bundle completed, mounted-app launch passed, ad-hoc deep
-  code signature verified, hardened runtime and entitlements inspected, and DMG
-  CRC verified
+- Size: 15,479,488 bytes
+- SHA-256: `3bcbbe78f607c93ba1c1abd6316e766e6210e536e10779c3605a1b018b5e52a0`
+- Verification: the tagged GitHub macOS job passed, the release asset was
+  downloaded again, its SHA-256 matched, and its DMG CRC verified
+- Windows beta asset: `SparkyPals_1.0.0-beta.0_x64-setup.exe`, SHA-256
+  `b054a7c3c1fda53186577c9ac4299039026e3dab7d9dd780484ff17554838643`
 - Network target: loopback-only web `:3001`, realtime `:3010`, and guardian portal `:3001/guardians`
 
-This artifact is not notarized and is intentionally separated from the normal
-production-origin artifact. It is suitable only for local engineering tests.
+These tester artifacts are not publicly trusted or notarized and are
+intentionally separated from the normal production-origin artifacts. They are
+suitable only for local engineering tests.

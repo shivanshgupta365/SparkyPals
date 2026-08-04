@@ -210,7 +210,8 @@ Create a local unsigned macOS build:
 npm run desktop:build
 ```
 
-Create Windows installers from a Windows machine or Windows CI runner with the
+The private beta release also includes the GitHub-built Windows x64 NSIS
+installer. Rebuild it from a Windows machine or Windows CI runner with the
 Tauri Windows toolchain installed:
 
 ```bash

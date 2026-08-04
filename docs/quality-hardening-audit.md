@@ -102,10 +102,12 @@ These are not being represented as completed:
 ## Artifact status
 
 A fresh universal macOS local tester was produced after this hardening pass and
-archived as a private GitHub prerelease asset. The local source artifact is at
-`release-artifacts/macos-network-beta-2026-08-04/SparkyPals_1.0.0-beta.0_universal.dmg`.
-It is ad-hoc signed, not notarized, and restricted to loopback services. Its
-SHA-256 is `434215b5d516f360958b8b023dc24f3337ab4f8dc2acb0abf3678baf3aaf8f75`.
+archived as the private GitHub prerelease asset
+`SparkyPals_1.0.0-beta.0_universal.dmg`. It is ad-hoc signed, not notarized, and
+restricted to loopback services. Its tag-built SHA-256 is
+`3bcbbe78f607c93ba1c1abd6316e766e6210e536e10779c3605a1b018b5e52a0`.
+The same tag workflow also produced the Windows x64 NSIS tester with SHA-256
+`b054a7c3c1fda53186577c9ac4299039026e3dab7d9dd780484ff17554838643`.
 It must not be presented as a public release; owner signing credentials,
 notarization, updater signing, and the P0 gates above remain required.
 

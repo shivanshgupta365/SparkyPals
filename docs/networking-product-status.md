@@ -75,13 +75,14 @@ npm run dev:web -- -p 3001
 npm run realtime
 ```
 
-Open the local tester DMG:
+Download the local tester DMG from private release
+`v1.0.0-beta.0-local-tester`:
 
-`release-artifacts/macos-network-beta-2026-08-04/SparkyPals_1.0.0-beta.0_universal.dmg`
+`SparkyPals_1.0.0-beta.0_universal.dmg`
 
 SHA-256:
 
-`434215b5d516f360958b8b023dc24f3337ab4f8dc2acb0abf3678baf3aaf8f75`
+`3bcbbe78f607c93ba1c1abd6316e766e6210e536e10779c3605a1b018b5e52a0`
 
 The local tester is intentionally compiled for loopback services only. The
 ordinary package channel remains pinned to `https://api.sparkypals.app` and

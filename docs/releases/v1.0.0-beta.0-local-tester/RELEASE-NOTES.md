@@ -1,10 +1,11 @@
 # SparkyPals v1.0.0-beta.0 Local Tester
 
-This private engineering prerelease preserves the first complete macOS tester build of the SparkyPals local-first desktop social app.
+This private engineering prerelease preserves the first complete macOS and Windows tester builds of the SparkyPals local-first desktop social app.
 
 ## Included
 
 - Universal macOS application for Apple Silicon and Intel Macs.
+- Windows x64 NSIS installer for Windows 10 22H2 and Windows 11 testing.
 - Local-first chat history, journal entries, and personal goals.
 - Authenticated device connection through the companion web portal.
 - Invite-only friends, private clubs, chat, voice, and video tester flows.
@@ -18,7 +19,8 @@ This private engineering prerelease preserves the first complete macOS tester bu
 - TypeScript, production web, and desktop Vite builds passed.
 - A 500-client authenticated websocket capacity run passed, including 50-member room delivery.
 - A two-account chat, voice, and video flow passed on the local tester stack.
-- The DMG passed checksum, mount, launch, universal-binary, entitlement, and deep-signature checks.
+- The GitHub tag workflow passed its verification, macOS universal packaging, Windows x64 packaging, artifact collection, and release-publish jobs.
+- Every release asset was downloaded again from GitHub and passed its published SHA-256 check; the downloaded DMG also passed `hdiutil verify`.
 
 ## Local tester requirements
 
@@ -36,12 +38,15 @@ The application is ad-hoc signed and is not Apple-notarized. It is suitable for 
 
 DMG SHA-256:
 
-`434215b5d516f360958b8b023dc24f3337ab4f8dc2acb0abf3678baf3aaf8f75`
+`3bcbbe78f607c93ba1c1abd6316e766e6210e536e10779c3605a1b018b5e52a0`
+
+Windows NSIS SHA-256:
+
+`b054a7c3c1fda53186577c9ac4299039026e3dab7d9dd780484ff17554838643`
 
 The release also includes the committed checksum file and machine-readable manifest.
 
 ## Not included
 
 - No private environment files, secrets, local databases, personal captures, or child data are stored in GitHub.
-- No Windows installer is attached to this macOS release. The repository contains a Windows build lane for a Windows runner.
 - Production signing, notarization, legal approval, security review, and operated moderation remain public-release gates.
