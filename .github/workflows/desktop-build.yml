@@ -106,6 +106,7 @@ jobs:
             target: universal-apple-darwin
             rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
             bundles: app,dmg
+            tester_bundles: app,dmg
             artifact_name: sparkypals-macos-universal
           - label: Windows x64
             runner: windows-2022
@@ -113,6 +114,10 @@ jobs:
             target: x86_64-pc-windows-msvc
             rust_targets: x86_64-pc-windows-msvc
             bundles: nsis,msi
+            # WiX MSI rejects semantic prerelease labels such as beta.0.
+            # Private tester tags therefore ship NSIS; exact trusted tags
+            # retain the MSI + NSIS requirement.
+            tester_bundles: nsis
             artifact_name: sparkypals-windows-x64
     steps:
       - name: Checkout
@@ -188,7 +193,7 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         with:
           projectPath: apps/desktop
-          args: --target ${{ matrix.target }} --bundles ${{ matrix.bundles }}
+          args: --target ${{ matrix.target }} --bundles ${{ matrix.tester_bundles }}
 
       - name: Package signed and notarized macOS trusted release
         if: matrix.platform == 'macos' && env.IS_TRUSTED_RELEASE == 'true'

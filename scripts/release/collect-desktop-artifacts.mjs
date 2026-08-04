@@ -118,7 +118,11 @@ const sourceArtifacts = allFiles.filter((path) => {
 });
 
 const requiredExtensions =
-  platform === "macos" ? [".dmg"] : [".msi", ".exe"];
+  platform === "macos"
+    ? [".dmg"]
+    : requireUpdater
+      ? [".msi", ".exe"]
+      : [".exe"];
 const missing = requiredExtensions.filter(
   (extension) => !sourceArtifacts.some((path) => path.endsWith(extension)),
 );

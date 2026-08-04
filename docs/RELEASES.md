@@ -61,6 +61,8 @@ they remain on the original device unless a separate encrypted backup was made.
 
 ## Windows
 
-The GitHub Actions desktop workflow contains a Windows x64 MSI/NSIS packaging
-lane. A trusted downloadable Windows release still needs a Windows runner,
-physical install testing and code-signing credentials.
+The GitHub Actions desktop workflow packages private semantic prereleases as a
+Windows x64 NSIS installer. WiX does not accept labels such as `beta.0` in MSI
+product versions, so the MSI requirement activates for exact trusted release
+versions together with NSIS. A trusted downloadable Windows release still
+needs physical install testing and code-signing credentials.
