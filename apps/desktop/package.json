@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --import tsx --test src/lib/*.test.ts",
     "typecheck": "tsc --noEmit",
+    "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },
