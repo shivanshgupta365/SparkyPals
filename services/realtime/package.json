@@ -1,0 +1,18 @@
+{
+  "name": "@sparkypals/realtime",
+  "version": "1.0.0-beta.0",
+  "private": true,
+  "scripts": {
+    "start": "tsx ../../realtime/server.ts",
+    "typecheck": "tsc --noEmit -p ../../tsconfig.json",
+    "test": "node --import tsx --test ../../realtime/*.test.ts"
+  },
+  "dependencies": {
+    "@socket.io/redis-adapter": "^8.3.0",
+    "@sparkypals/contracts": "1.0.0-beta.0",
+    "@supabase/supabase-js": "2.91.1",
+    "ioredis": "^5.8.0",
+    "socket.io": "^4.8.1",
+    "tsx": "^4.20.6"
+  }
+}

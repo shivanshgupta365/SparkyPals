@@ -1,0 +1,21 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "isolated": true,
+    "launchOptions": {
+      "headless": true,
+      "channel": "chrome",
+      "args": [
+        "--use-fake-device-for-media-stream",
+        "--use-fake-ui-for-media-stream"
+      ]
+    },
+    "contextOptions": {
+      "permissions": ["camera", "microphone"],
+      "viewport": { "width": 1440, "height": 1024 }
+    }
+  },
+  "outputDir": ".playwright-cli",
+  "outputMode": "file",
+  "console": { "level": "error" }
+}

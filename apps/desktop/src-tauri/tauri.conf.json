@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "SparkyPals",
+  "version": "1.0.0-beta.0",
+  "identifier": "com.sparkypals.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "SparkyPals",
+        "width": 1440,
+        "height": 1024,
+        "minWidth": 1024,
+        "minHeight": 720,
+        "center": true,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "img-src": "'self' asset: http://asset.localhost",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self'",
+        "connect-src": "'self' ipc: http://ipc.localhost http://localhost:3001 http://127.0.0.1:3001 http://localhost:3010 http://127.0.0.1:3010 ws://localhost:3010 ws://127.0.0.1:3010 ws://localhost:7880 ws://127.0.0.1:7880 https://sparkypals.vercel.app https://api.sparkypals.app wss://api.sparkypals.app https://realtime.sparkypals.app wss://realtime.sparkypals.app https://rsmoltlkbxcdpifmfrhb.supabase.co wss://rsmoltlkbxcdpifmfrhb.supabase.co https://rtc.sparkypals.app wss://rtc.sparkypals.app https://*.livekit.cloud wss://*.livekit.cloud"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": [],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "targets": "all",
+    "category": "SocialNetworking",
+    "shortDescription": "A safer local-first digital clubhouse",
+    "longDescription": "SparkyPals is a local-first social clubhouse for children and teens to create, chat, and call with trusted friends.",
+    "copyright": "Copyright © 2026 SparkyPals",
+    "macOS": {
+      "minimumSystemVersion": "12.0",
+      "hardenedRuntime": true,
+      "signingIdentity": "-",
+      "entitlements": "Entitlements.plist",
+      "infoPlist": "Info.plist"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "offlineInstaller"
+      },
+      "nsis": {
+        "installMode": "perMachine"
+      }
+    },
+    "createUpdaterArtifacts": false
+  }
+}

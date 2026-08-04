@@ -1,0 +1,244 @@
+name: sparkypals
+
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+      - realtime-a
+      - realtime-b
+    restart: unless-stopped
+
+  web:
+    image: ${SPARKYPALS_IMAGE:-ghcr.io/your-org/sparkypals-web:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    command: npm run start
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/api/health').then((res)=>process.exit(res.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+
+  worker:
+    image: ${SPARKYPALS_IMAGE:-ghcr.io/your-org/sparkypals-web:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    command: npm run worker
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    restart: unless-stopped
+
+  realtime-a:
+    image: ${SPARKYPALS_REALTIME_IMAGE:-sparkypals-realtime:local}
+    build:
+      context: .
+      dockerfile: services/realtime/Dockerfile
+    command: npm run start --workspace @sparkypals/realtime
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+      - REALTIME_PORT=3010
+      - REALTIME_MAX_CONNECTIONS=${REALTIME_MAX_CONNECTIONS:-750}
+      - REALTIME_MAX_CONNECTIONS_PER_USER=${REALTIME_MAX_CONNECTIONS_PER_USER:-3}
+      - REALTIME_ALLOWED_ORIGINS=${REALTIME_ALLOWED_ORIGINS:-https://sparkypals.com,https://realtime.sparkypals.app,tauri://localhost,http://tauri.localhost}
+    ports:
+      - "3010:3010"
+    depends_on:
+      valkey:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3010/readyz').then((res)=>process.exit(res.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  realtime-b:
+    image: ${SPARKYPALS_REALTIME_IMAGE:-sparkypals-realtime:local}
+    build:
+      context: .
+      dockerfile: services/realtime/Dockerfile
+    command: npm run start --workspace @sparkypals/realtime
+    env_file:
+      - .env.production
+    environment:
+      - NODE_ENV=production
+      - REALTIME_PORT=3010
+      - REALTIME_MAX_CONNECTIONS=${REALTIME_MAX_CONNECTIONS:-750}
+      - REALTIME_MAX_CONNECTIONS_PER_USER=${REALTIME_MAX_CONNECTIONS_PER_USER:-3}
+      - REALTIME_ALLOWED_ORIGINS=${REALTIME_ALLOWED_ORIGINS:-https://sparkypals.com,https://realtime.sparkypals.app,tauri://localhost,http://tauri.localhost}
+    depends_on:
+      valkey:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3010/readyz').then((res)=>process.exit(res.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sparkypals}
+      POSTGRES_USER: ${POSTGRES_USER:-sparkypals}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sparkypals}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-sparkypals} -d ${POSTGRES_DB:-sparkypals}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  valkey:
+    image: valkey/valkey:8.1-alpine
+    command: ["valkey-server", "--save", "60", "1", "--appendonly", "yes"]
+    volumes:
+      - valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server:v1.13.1
+    profiles: ["rtc"]
+    # Port-mapped local Docker needs an address the host clients can actually
+    # reach in ICE candidates. Production Linux should set LIVEKIT_NODE_IP to
+    # the machine's public IP and use the production host-network overlay.
+    command: ["--bind", "0.0.0.0", "--node-ip", "${LIVEKIT_NODE_IP:-127.0.0.1}"]
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY:-devkey}: ${LIVEKIT_API_SECRET:-secret}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        log_level: info
+        redis:
+          address: valkey:6379
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+          use_external_ip: false
+          # Required only for the loopback node IP used by the macOS local
+          # Docker profile. Production advertises the host's public IP.
+          enable_loopback_candidate: true
+        room:
+          empty_timeout: 300
+          departure_timeout: 20
+          max_participants: 25
+        prometheus:
+          port: 6789
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+      - "6789:6789"
+    depends_on:
+      valkey:
+        condition: service_healthy
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    profiles: ["observability"]
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.retention.time=14d"
+    volumes:
+      - ./infra/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ${METRICS_BEARER_TOKEN_FILE:-./secrets/metrics_bearer_token.txt}:/run/secrets/metrics_bearer_token:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    depends_on:
+      - web
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.2.2
+    profiles: ["observability"]
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./infra/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:
+  pg_data:
+  valkey_data:
+  minio_data:
+  prometheus_data:
+  grafana_data:

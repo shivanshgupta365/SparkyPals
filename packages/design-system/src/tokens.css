@@ -1,0 +1,25 @@
+:root {
+  --sp-canvas: #f8f8fc;
+  --sp-surface: #ffffff;
+  --sp-cream: #fffcf5;
+  --sp-lilac: #f4f0ff;
+  --sp-ink: #17214b;
+  --sp-muted: #697392;
+  --sp-line: #e2e7f3;
+  --sp-indigo: #20265d;
+  --sp-blue: #5865f2;
+  --sp-cyan: #35c7ee;
+  --sp-coral: #ff7c74;
+  --sp-yellow: #f6c955;
+  --sp-mint: #53cda8;
+  --sp-violet: #8d6deb;
+  --sp-success: #26b88a;
+  --sp-warning: #d98524;
+  --sp-danger: #d94b61;
+  --sp-radius-sm: 12px;
+  --sp-radius-md: 18px;
+  --sp-radius-lg: 24px;
+  --sp-radius-xl: 30px;
+  --sp-shadow-card: 0 14px 38px rgba(42, 58, 110, 0.08);
+  --sp-shadow-drawer: 0 26px 80px rgba(29, 38, 81, 0.18);
+}

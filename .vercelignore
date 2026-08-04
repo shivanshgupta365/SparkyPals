@@ -1,0 +1,16 @@
+.git
+.next
+.playwright-cli
+.vercel
+node_modules
+release
+release-artifacts
+tmp
+output
+apps/desktop/dist
+apps/desktop/src-tauri/target
+data
+secrets
+/*.JPG
+/*.PNG
+/Screenshot*.png
